@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>...</title>
+
+<style>
+body {
+    margin: 0;
+    overflow: hidden;
+    background: black;
+    color: white;
+    font-family: Arial;
+}
+
+.center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+}
+
+button {
+    padding: 15px 25px;
+    font-size: 18px;
+    border-radius: 10px;
+    border: none;
+    margin: 10px;
+    cursor: pointer;
+}
+
+#yes { background: #00ffcc; }
+#no {
+    background: red;
+    color: white;
+    position: absolute;
+}
+
+.hidden { display: none; }
+
+.glitch {
+    animation: glitch 0.1s infinite;
+    color: red;
+}
+
+@keyframes glitch {
+    0% { transform: translate(2px, -2px); }
+    50% { transform: translate(-2px, 2px); }
+    100% { transform: translate(2px, 2px); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="center">
+    <div id="text"></div>
+    <div id="buttons" class="hidden">
+        <button id="yes">Да ❤️</button>
+        <button id="no">Нет 🙈</button>
+    </div>
+</div>
+
+<script>
+const text = document.getElementById("text");
+const buttons = document.getElementById("buttons");
+
+const phrases = [
+    "Привет...",
+    "Я тут подумал...",
+    "Есть один вопрос...",
+    "Только честно 😏",
+    "Так мы друзья или нет?",
+    "GLITCH",
+    "Ладно, забудь...",
+    "Но всё-таки...",
+    "Котёнок, ты меня любишь? ❤️"
+];
+
+function sleep(ms) {
+    return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+async function typeLine(line) {
+    text.classList.remove("glitch");
+    text.innerHTML = "";
+
+    if (line === "GLITCH") {
+        text.classList.add("glitch");
+
+        const glitchText = "хахаахахах, опозорился на всю жизнь";
+
+        for (let i = 0; i < glitchText.length; i++) {
+            text.innerHTML += glitchText[i];
+            await sleep(30);
+        }
+
+        await sleep(1000);
+        text.classList.remove("glitch");
+        return;
+    }
+
+    for (let i = 0; i < line.length; i++) {
+        text.innerHTML += line[i];
+        await sleep(40);
+    }
+}
+
+async function start() {
+    for (let p of phrases) {
+        await typeLine(p);
+        await sleep(700);
+    }
+    buttons.classList.remove("hidden");
+}
+
+start();
+
+const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+
+function moveNo() {
+    const x = Math.random() * (window.innerWidth - 100);
+    const y = Math.random() * (window.innerHeight - 50);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+noBtn.addEventListener("mouseover", moveNo);
+noBtn.addEventListener("touchstart", function(e) {
+    e.preventDefault();
+    moveNo();
+});
+
+yesBtn.onclick = () => {
+    text.innerHTML = "Я так и знал ❤️";
+    buttons.style.display = "none";
+};
+</script>
+
+</body>
+</html>
